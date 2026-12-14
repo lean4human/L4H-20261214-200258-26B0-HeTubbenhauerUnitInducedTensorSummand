@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-200258-26B0-HeTubbenhauerUnitInducedTensorSummand",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b8589352440f163a909ae05c542c9bd6572f8c2f957505a6e262d88c5705c0f0",
+      "source": {
+        "revision": "0103fb0fbe05b062e3b45c1eff40dc06b7b81a71",
+        "path": "README.md",
+        "sha256": "73a78240022df5fd8dc9cb39f79a3520935d89c21170db626613f3fd8087bb28",
+        "authors": [
+          "David He",
+          "Daniel Tubbenhauer"
+        ],
+        "locator": "Page eleven, Section Three A, Conjecture Three A dot Two.",
+        "prior_credit": "David He and Daniel Tubbenhauer posed the conjecture. Trureturing provides a complete Lean proof of the direct summand assertion, including the zero representation. 原猜想由 David He 与 Daniel Tubbenhauer 提出，Trureturing 给出了包含零表示情形的完整 Lean 证明。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For a finite-dimensional unital $kM$-module $V$ as below, must there exist $n \\in \\mathbb{N}$ and a nonzero $kG$-module $W$ such that $\\operatorname{Ind}(W)$ is a direct summand of $V^{\\otimes n}$ as a $kM$-module?\n\nHere $\\operatorname{Ind}(W)$ has underlying vector space $W$. Every $g \\in G$ acts as it does on $W$, and every $m \\in M \\setminus G$ acts by zero. The action on $V^{\\otimes n}$ is diagonal. The allowed degrees include $n=0$, with $V^{\\otimes 0}=k$ carrying the trivial action.",
+          "title": "He–Tubbenhauer conjecture on unit-induced summands in tensor powers",
+          "value": "An invariant complement to a nonzero summand with zero action by every nonunit lets the unit group control the tensor power on that summand. The authors show how this splitting would imply the conjectured asymptotic formula for the number of indecomposable summands."
+        },
+        "zh": {
+          "statement": "对满足下列假设的有限维含幺 $kM$-模 $V$，是否存在 $n \\in \\mathbb{N}$ 和非零 $kG$-模 $W$，使得 $\\operatorname{Ind}(W)$ 是 $V^{\\otimes n}$ 作为 $kM$-模的一个直和项？\n\n这里 $\\operatorname{Ind}(W)$ 的底层向量空间为 $W$。每个 $g \\in G$ 的作用与其在 $W$ 上的作用相同，每个 $m \\in M \\setminus G$ 的作用为零。$V^{\\otimes n}$ 取对角作用。允许 $n=0$，此时 $V^{\\otimes 0}=k$，作用为平凡作用。",
+          "title": "He–Tubbenhauer 关于张量幂中单位群零延拓直和项的猜想",
+          "value": "一个由所有非单位元零作用的非零不变子空间若有不变补空间，便给出由单位群作用决定的张量幂直和项。原作者说明，这一分解若成立，将推出不可分解直和项总数的猜想渐近公式。"
+        }
+      }
+    }
+  }
 }
