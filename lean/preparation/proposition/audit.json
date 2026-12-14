@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "M 可以是群，包括单元素群。M 也可以有非单位元且单位群只有一个元素。",
+      "clause": "finite-monoid-and-units",
+      "conclusion": "由同一个 M 形成的单位群和非单位元集合分别确定零延拓的两部分。若 ab 可逆，则 a 有右逆且 b 有左逆。有限性使 a、b 都可逆，因此任何含非单位因子的乘积仍是非单位。",
+      "definitions": "Mˣ 的元素是有逆的幺半群元素及其单位结构。Units.coeHom M 把单位映入 M，IsUnit m 判断 m 是否在这个嵌入的像中。",
+      "dependencies": "Lean 使用 Monoid、Finite、Units、Units.coeHom 和 IsUnit。有限幺半群的一侧逆结论可由其左乘或右乘映射在有限集合上的单满射等价推出。",
+      "hypotheses": "Monoid 提供结合乘法及单位，Finite 约束底层类型。有限性保证幺半群里单侧可逆的元素可逆。",
+      "nonvacuity": "幺半群 {1,e} 中若 e² = e 且 e ≠ 1，则 G = {1}，e 是非单位元。",
+      "quantifiers": "M 全称量化。单位群由 M 决定，随后出现的 W 定义在这个固定的 Mˣ 上。",
+      "scope_and_credit": "冻结 README 第 15 行首句对应 Target 第 8 行的幺半群实例，单位群在第 27 至 29 行实例化。原设定见论文第 1 页，零延拓见第 11 页。https://arxiv.org/pdf/2508.04054v1#page=1 https://arxiv.org/pdf/2508.04054v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许特征零，也允许特征 p 的代数闭域配上单位群阶被 p 整除的 M。",
+      "clause": "algebraically-closed-field",
+      "conclusion": "同一个存在性命题适用于全部代数闭域，包括模表示情形。上游结果的内部构造在域上工作，公开 claim 保留论文的代数闭条件。",
+      "definitions": "Field 给出域运算，IsAlgClosed 表达代数闭性。Lean 中 k 同时是 V、张量幂以及两个子空间的标量域。",
+      "dependencies": "Mathlib 的 Field 与 IsAlgClosed 实例。源码的正次数构造用归一化系数和 Fitting 分解，避免对 |G| 取逆。",
+      "hypotheses": "冻结命题对特征与 |G| 的关系没有条件。",
+      "nonvacuity": "复数域与任一素数 p 的有限素域的代数闭包都可供量化。",
+      "quantifiers": "域 k 全称量化，域结构和代数闭性是其类型类参数。",
+      "scope_and_credit": "冻结 README 第 15 行第二句对应 Target 第 8 行的两个域实例，论文第 1 页明确写 characteristic p ≥ 0。https://arxiv.org/pdf/2508.04054v1#page=1 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L757 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L840",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结量词也允许零空间。对零空间，零线性映射等于恒等映射，表示仍可含幺。",
+      "clause": "unital-finite-dimensional-module",
+      "conclusion": "两种表示形式具有相同的作用及不变子空间。由 M 的作用产生的 kM 线性性可在任意有限线性组合上验证。",
+      "definitions": "含幺 kM 模给出 M 到 k 线性自映射乘法幺半群的保单位乘法同态。反过来，把该作用按基 M 作 k 线性延拓，得到含幺 kM 模。",
+      "dependencies": "使用 Mathlib 的 AddCommGroup、Module、FiniteDimensional 和 Representation。kM 以 M 为基使线性延拓唯一。",
+      "hypotheses": "AddCommGroup、Module 和 FiniteDimensional 使 V 成为有限维 k 向量空间。ρ 的保单位条件给出 ρ(1) = id。",
+      "nonvacuity": "可令 M = {1,e} 作用在一维 k 上，其中 e 为非单位幂等元并作用为零。",
+      "quantifiers": "对每一个 V 及其向量空间结构，全称量化每一个表示 ρ。张量次数及直和见证随后才存在量化。",
+      "scope_and_credit": "冻结 README 第 15 行第三句对应 Target 第 9 至 10 行。有限维数体现论文第 1 页的张量幂增长语境，含幺模是第 11 页所用的 kM 模。https://arxiv.org/pdf/2508.04054v1#page=1 https://arxiv.org/pdf/2508.04054v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 V = 0，前提约束 M 的所有元素为 1。当 M 为群，恒等反映等价于表示忠实。",
+      "clause": "reflects-identity",
+      "conclusion": "若非单位 m 的作用可逆，有限性给出 m 的两个不同自然次幂相等，消去作用的较低次幂后得到某个正次幂作用为恒等。恒等反映给出 m 的该次幂等于 1，从而 m 可逆，矛盾。",
+      "definitions": "ρ m = 1 比较线性自映射与恒等自映射。m = 1 比较 M 的元素。保单位性还给出反向蕴含。",
+      "dependencies": "单位群上的消去来自保乘法、保单位及可逆性。非单位的奇异性另用 M 有限。",
+      "hypotheses": "只需恒等自映射的原像是 {1}。对单位 g、h，若 ρ(g) = ρ(h)，就有 ρ(h⁻¹g) = id，因此 g = h。",
+      "nonvacuity": "在以最小值为乘法的三元素链中，最大元是 1。令两个非单位元都在线性空间 k 上作用为零，即可反映恒等而把这两个元素映到同一个自映射。",
+      "quantifiers": "固定输入表示之后，对所有 m ∈ M 要求蕴含。这个全称命题是存在结论的前提。",
+      "scope_and_credit": "冻结 README 第 15 行第四句对应 Target 第 11 行，正是论文猜想 3A.2 的前提。两个推论见固定 Trureturing 源码。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L59 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L174",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M 存在异于 1 的元素时，零输入不满足恒等反映。M = {1} 时，零输入的唯一合格次数是零。",
+      "clause": "zero-input-module",
+      "conclusion": "零输入只有在 M 为单元素幺半群时符合假设。此时次数零的张量幂为 k，取全空间为 L 即可。每个正次张量幂均为零。",
+      "definitions": "零空间上的所有线性自映射都相同，因此唯一的线性自映射同时是恒等映射与零映射。",
+      "dependencies": "上游通过 Subsingleton V 表达零空间情形，以 TensorPower.algebraMap₀ 给出次数零的非零空间，并用一个零坐标证明正次张量幂为零。",
+      "hypotheses": "AddCommGroup、Module、FiniteDimensional 和 Representation 在零空间上均有实例。由 ρ m = 1 和恒等反映可对每个 m 得到 m = 1。",
+      "nonvacuity": "任一代数闭域上的零空间与单元素幺半群构成实际的零输入例子。",
+      "quantifiers": "V 的全称量词包含零空间。恒等反映仍对所有 m ∈ M 检验，结论所要求的 L 仍须非零。",
+      "scope_and_credit": "冻结 README 第 15 行末句对应 Target 第 7 至 11 行。原猜想的有限维输入按冻结题面包括零空间，固定上游证明明确处理该输入。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L806",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 M 含非单位元，其在次数零的 k 上作用为恒等，因而不能在非零 L 上作用为零。当 V 非零时，上游构造给出正次数。",
+      "clause": "natural-tensor-degree",
+      "conclusion": "若 V = 0，恒等反映迫使 M = {1}，次数零有 L = k、C = 0，唯一单位作用平凡。每个正次数都含一个零因子，因此正次张量幂为零，无非零 L。",
+      "definitions": "TensorPower k 0 V 是空张量积，标准同构给出 k。对空因子族诱导的作用是恒等。",
+      "dependencies": "使用 ℕ、Fin n 上的张量积及 TensorPower.algebraMap₀。正次数的零性可由任一坐标为零使纯张量为零得到。",
+      "hypotheses": "V 的全称量词准许零空间。冻结 README 第 15 行末句明确写允许零模，Target 第 7 至 11 行的实例及前提均适用于它。",
+      "nonvacuity": "取 M = {1}、V = 0，此时次数零是唯一可能的见证，明确检验了次数的边界。",
+      "quantifiers": "对每一个满足假设的输入，只要求存在一个 n ∈ ℕ。n 可等于零，且取定之后才选择 L、C、W。",
+      "scope_and_credit": "冻结 README 第 7 行末句对应 Target 第 12 行的自然次数及后续张量定义。论文原题写 n ∈ ℕ，零次数约定由冻结文本明确，上游源码单独证明零输入情形。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L806 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L842",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 给出与 ρ 同构的作用。n = 0 时没有坐标，作用在 k 上平凡。",
+      "clause": "diagonal-tensor-action",
+      "conclusion": "PiTensorProduct.map 保持恒等与复合，所以 A 是张量幂上的含幺 M 表示。这也是论文式 (3A.3) 所使用的张量作用。",
+      "definitions": "对纯张量，A m 将每个因子 vᵢ 送到 ρ(m)vᵢ，再形成这些像的张量。PiTensorProduct.map 线性延拓这一作用。",
+      "dependencies": "使用 TensorPower、PiTensorProduct.map、PiTensorProduct.map_one 与 PiTensorProduct.map_mul。上游 tensorPowerRep 的逐因子映射和证明源码可直接对照。",
+      "hypotheses": "ρ(1) = id 和 ρ(gh) = ρ(g)ρ(h) 给出相应的逐因子等式。",
+      "nonvacuity": "在一维例子上，非单位幂等元 e 在每个正次数的张量幂作用为零。",
+      "quantifiers": "定下次数 n 后定义表示 A。对每个 m ∈ M，A m 在全部 Fin n 坐标上使用同一个 ρ m。",
+      "scope_and_credit": "冻结 README 第 7 行的对角作用句对应 Target 第 13 至 24 行及上游 tensorPowerRep。原应用的张量恒等式见论文第 11 页。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L218",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L 可以等于全空间，此时 C = 0。单个不变子空间只有在拥有不变补空间时才满足本条。",
+      "clause": "nonzero-invariant-direct-summand",
+      "conclusion": "加法映射 L ⊕ C → V^{⊗n} 是 kM 模同构。反过来，从任意 kM 直和分解取两个直和项的像就得到这些 Lean 条件。W 的底层空间是 L，因此非零条件随 L 一起成立。",
+      "definitions": "L ≤ L.comap (A m) 等价于 A m 把 L 映入 L。C 的条件同理。IsCompl L C 给出 L ∩ C = 0 且 L + C 为全空间。L ≠ ⊥ 表示非零。",
+      "dependencies": "使用 Submodule.comap、IsCompl、Representation.subrepresentation。上游在第 568 至 604 行用一个与作用可交换的压缩算子的充分高次幂，取像和核作不变补对。",
+      "hypotheses": "两个子空间都在每个 A m 下不变，所以由 M 的基作用线性延拓后都是 kM 子模。C 可以等于零。",
+      "nonvacuity": "在 M = {1,e}、e 在线性空间 k 上作用为零的例子中，n = 1、L 为全空间、C = 0。",
+      "quantifiers": "对所选次数，存在同一个张量幂中的 L、C 以及 L 的不变性见证 hL。L 和 C 的不变性分别涉及每一个 m ∈ M。",
+      "scope_and_credit": "冻结 README 第 5 行对应 Target 第 25 至 26 行。原题说存在形如 Ind(W) 的直和项，第 11 至 12 页依赖该项实际出现，冻结稿把非零显式写出，上游 HasIndSummand 同样要求 L ≠ ⊥。https://arxiv.org/pdf/2508.04054v1#page=11 https://arxiv.org/pdf/2508.04054v1#page=12 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L568 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L863",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "W 可以是单位群的平凡表示，也可以可约。由于 L 非零且是有限维空间的子空间，W 自动非零且有限维。",
+      "clause": "unit-action-on-witness",
+      "conclusion": "可定义 W 为这个限制，等式即成立。反过来，任何给定的、其零延拓嵌入为直和项的 W 都可沿该同构把单位群作用搬到 L。",
+      "definitions": "W 是 L 上的 k 线性单位群表示，等价于以 L 为底层空间的含幺 kG 模。沿 Units.coeHom M 复合就是限制到单位群。",
+      "dependencies": "使用 Representation.subrepresentation、Representation.comp、Units.coeHom 及群代数模与线性表示之间的对应。",
+      "hypotheses": "hL 保证 A 在 L 上可限制成表示。每个单位及其逆都保持 L，所以单位在 L 上的作用可逆。",
+      "nonvacuity": "M = {1,e} 的一维例子给出一维平凡 W。在非平凡单位群的情形，公式同样允许其在 L 上有非平凡作用。",
+      "quantifiers": "取定不变的 L 后存在一个 W，其空间是 L。两个表示的等式要求所有 g ∈ Mˣ 的动作相等。",
+      "scope_and_credit": "冻结 README 第 7 行前两句的单位作用部分对应 Target 第 27 至 28 行。源定义紧接论文第 11 页式 (3A.1)，上游 result 取 W 为单位群限制。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L882",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M 为群时没有非单位元。M 有非单位元时，零作用只要求在 L 上成立，C 上的作用由原张量幂给定。",
+      "clause": "nonunit-action-by-zero",
+      "conclusion": "这个条件与上一条合在一起逐元素确定 L 上的 M 作用，使 L 成为 W 的零延拓。两种作用在 M 的基元素上相等，也就作为 kM 作用相等。",
+      "definitions": "¬ IsUnit m 精确表达 m ∉ G。A.subrepresentation L hL m 是将 A m 限制到 L 的线性自映射，等号右方是零映射。",
+      "dependencies": "使用 IsUnit、子表示及线性映射外延性。上游 result 的末段由 L 中的逐向量消零得到线性自映射的等式。",
+      "hypotheses": "有限幺半群的非单位元构成乘法理想。乘积的一个因子是非单位时，两边的表示乘法都是零。两个单位相乘时，表示乘法由 W 给出。",
+      "nonvacuity": "在二元素幺半群的一维例子中，e 的零映射满足这一条件，单位 1 仍作用为恒等。",
+      "quantifiers": "对每一个 m ∈ M，若 m 不是单位，则要求 A 在 L 上的限制于 m 处是零线性映射，因而作用于 L 的每个向量都为零。",
+      "scope_and_credit": "冻结 README 第 7 行的非单位作用部分对应 Target 第 29 行，与论文第 11 页的零延拓定义吻合。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L889",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0af71a0b7afdc97e9bfb3a2ac1e906535a2211e1fc6fc866aa171fe5057ad254",
+  "repository": "lean4human/L4H-20261214-200258-26B0-HeTubbenhauerUnitInducedTensorSummand",
+  "reviewer_operation": "site-review-1Ey_qh09L86Pue0it1LBUxWQqZkj7n5XkMQv1IJa2ZI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号、修订 1、源提交 0103fb0fbe05b062e3b45c1eff40dc06b7b81a71 和 Target SHA-256 与管理摘要及 HTTP 200 的评审坐标一致，评审状态为 awaiting_review。冻结 README 第 1、5 至 7、11、15 行分别与修订请求、登记内容的标题、题面、来源和假设逐字一致。修订请求与登记的中文正文、归功及两条参考文献吻合，登记增加学科元数据。Target 与两份 JSON 解码后的 Lean 正文逐字节相同，含末尾换行。修订请求的实际 SHA-256 为 7362c3d058fff8e3acfd03034184fcae51b4ef6ddc963a5d591e869cbe8e8e93，与交接件摘要一致。相对于归功修订稿，将 universes 移到顶层并改用冻结入口后，从第一个全称量词至结尾逐字节一致。\n\n本地论文 PDF 的 SHA-256 为 bc69fc9a22991a9f54763aa5126fd9487d5943471be2a0c861b1ed4c2888a425，与来源身份文件一致。第 1 页署名 David He 和 Daniel Tubbenhauer，并载有 arXiv:2508.04054v1 及日期。第 11 页第 3A 节原文为 “Let V be a kM-module on which no element apart from 1 ∈ M acts as identity, then there is some n ∈ ℕ such that V^{⊗n} contains a direct summand of the form Ind(W) for a kG-module W.” 第 1 页给出有限幺半群、单位群及特征 p ≥ 0 的代数闭域的全文设定。第 11 页在猜想前用令非单位元作用为零定义 Ind，并在猜想后用式 (3A.3) 解释张量。冻结稿按增长问题的语境明示有限维含幺模，并把原文有意义的直和项读作非零。若允许以零模充当 W，原句的存在性会对每个 V 立即成立，而第 11 至 12 页从该项得到实际的诱导投射直和项的推导需要非零 W。冻结稿采用含零的自然数次数，对零输入的结果也与上游证明相符。https://arxiv.org/pdf/2508.04054v1#page=1 https://arxiv.org/pdf/2508.04054v1#page=11 https://arxiv.org/pdf/2508.04054v1#page=12\n\n原作者提出猜想 3A.2。第 11 页将式 (3A.1) 追溯到同作者的 [HT25b, Conjecture 1B.1]，并写 “whose truth would imply it” 与 “If the conjecture is true”。式 (3A.3) 和第 11 至 12 页的融合图论证说明这一条件推导。定理 3A.5 是论文在 group-injective 条件下给出的结论。登记价值说明的中英文均使用条件表述。登记的 original-conjecture 引用准确标出作者、年份、节、页、编号及零延拓定义。prior-solution 引用准确指向 Trureturing 在 dfe5f8eb46c599d06897117dea32d97e8acb9f34 的 result 声明。冻结命题和所引声明的结论止于直和项的存在性。https://arxiv.org/pdf/2508.04054v1#page=11 https://arxiv.org/pdf/2508.04054v1#page=12 https://arxiv.org/abs/2502.02849 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L882\n\n在固定 Lean 源码中，claim 与冻结命题量词相同。展开 HasIndSummand 和 tensorPowerRep 后，张量作用、L、C 及 W 的见证接口与 Target 逐项对应。正次数构造先用非单位元作用的奇异性取得归一化张量及协向量，分别被非单位作用消去和消去非单位的像。单位群的忠实限制使矩阵系数经归一化和乘积可给出单位元 1 的指示函数。展开乘积构造有限个张量幂中的正则表示分裂，再借归一化对得到零延拓的正则表示的分裂。对其投影作分量压缩，正则表示的非零常函数给出某个压缩算子的非零特征值及特征向量。Fitting 分解提供一个张量次数中的非零像和补核，且两者不变、像被非单位元消去。零输入分支独立取次数零。result 取单位群限制为 W，并把逐向量的零作用写成线性映射等式。历史 Solution.lean 指向该 result，其签名用旧入口 wishpool_target。此次核对依据固定源码的命题和证明结构。https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L102 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L196 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L448 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L568 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L608 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L757 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L806 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L875 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L882\n\n格式同时以 Ateş 问题 7.3 的 evidence.json 和 Daugherty 猜想 6.2 的实际接受请求核对。后者 response.json 返回 HTTP 200，after.json 记录 submitted，disclosure.json 记录 accepted 且 httpStatus 为 200。移除 agentDisclosure 后，以键排序、紧凑分隔符和未转义 UTF-8 计算的请求 SHA-256 为 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与接受回执一致。本件使用相同的评审坐标、review_scope、双语纯文字 reading、逐字引文及 Lean 片段、supported 和 matches 值及同结构的代理披露。逐字引用取自冻结 README 和 Target。",
+  "source_digest": "73a78240022df5fd8dc9cb39f79a3520935d89c21170db626613f3fd8087bb28",
+  "target_id": "proposition"
+}

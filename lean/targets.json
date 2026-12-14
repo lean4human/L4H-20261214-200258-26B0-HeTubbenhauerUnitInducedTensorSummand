@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b8589352440f163a909ae05c542c9bd6572f8c2f957505a6e262d88c5705c0f0",
-      "source": {
-        "revision": "0103fb0fbe05b062e3b45c1eff40dc06b7b81a71",
-        "path": "README.md",
-        "sha256": "73a78240022df5fd8dc9cb39f79a3520935d89c21170db626613f3fd8087bb28",
-        "authors": [
-          "David He",
-          "Daniel Tubbenhauer"
-        ],
-        "locator": "Page eleven, Section Three A, Conjecture Three A dot Two.",
-        "prior_credit": "David He and Daniel Tubbenhauer posed the conjecture. Trureturing provides a complete Lean proof of the direct summand assertion, including the zero representation. 原猜想由 David He 与 Daniel Tubbenhauer 提出，Trureturing 给出了包含零表示情形的完整 Lean 证明。"
-      },
       "reading": {
         "en": {
           "statement": "For a finite-dimensional unital $kM$-module $V$ as below, must there exist $n \\in \\mathbb{N}$ and a nonzero $kG$-module $W$ such that $\\operatorname{Ind}(W)$ is a direct summand of $V^{\\otimes n}$ as a $kM$-module?\n\nHere $\\operatorname{Ind}(W)$ has underlying vector space $W$. Every $g \\in G$ acts as it does on $W$, and every $m \\in M \\setminus G$ acts by zero. The action on $V^{\\otimes n}$ is diagonal. The allowed degrees include $n=0$, with $V^{\\otimes 0}=k$ carrying the trivial action.",
@@ -36,7 +23,44 @@
           "title": "He–Tubbenhauer 关于张量幂中单位群零延拓直和项的猜想",
           "value": "一个由所有非单位元零作用的非零不变子空间若有不变补空间，便给出由单位群作用决定的张量幂直和项。原作者说明，这一分解若成立，将推出不可分解直和项总数的猜想渐近公式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "V = 0 时，所有线性自映射相等，恒等反映迫使 M = {1}。此时 n = 0 给出 k，正次数的张量幂均为零。M 为群时，非单位元的要求自然成立，次数零就给出非零直和项。M 有非单位元时，次数零使该元在 k 上作用为恒等，故任何合格见证的次数均为正。https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L806",
+        "correspondence": {
+          "conclusion": "存在自然次数 n，V 的第 n 张量幂中有非零的 M 不变子空间 L 与 M 不变补空间 C。L 上的表示由其单位群限制决定，且每个非单位元在 L 上作用为零。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L863",
+          "correspondence": "由原题的 kM 模分解，取 Ind(W) 与另一个直和项在张量幂中的像为 L、C，把 W 的单位群作用搬到 L。由 Lean 见证，IsCompl 给出向量空间直和，两边的 M 不变性使加法同构成为 kM 模同构。单位群限制和逐个非单位元的零作用使 L 成为所需的 Ind(W)。https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L863",
+          "definitions": "G 是 M 的单位群。Ind(W) 的底层空间是 W，每个可逆元按 W 的表示作用，所有非单位元作用为零。张量幂取对角作用，空张量幂为 k，作用平凡。冻结 Target 以 Mˣ、沿 Units.coeHom M 限制表示和对每个非单位元的零作用表达零延拓。https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L863",
+          "hypotheses": "先全称量化代数闭域 k、有限幺半群 M 和有限维 k 向量空间 V，再全称量化含幺表示 ρ。恒等反映对每个 m ∈ M 成立。该条件推出单位群限制忠实，并与有限性一起推出非单位元的线性作用奇异。https://arxiv.org/pdf/2508.04054v1#page=1 https://arxiv.org/pdf/2508.04054v1#page=11 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L59 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L174",
+          "reviewer": "site-review-1Ey_qh09L86Pue0it1LBUxWQqZkj7n5XkMQv1IJa2ZI",
+          "scope": "审查覆盖冻结英文题面、Lean 命题、登记双语归功和固定上游证明的静态对应。论文对式 (3A.1) 的论述是以直和项猜想成立为前提的应用。论文另在定理 3A.5 给出满足 group-injective 条件的情形。https://arxiv.org/pdf/2508.04054v1#page=11 https://arxiv.org/pdf/2508.04054v1#page=12 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L875",
+          "source_statement": "David He 与 Daniel Tubbenhauer，《Tensor powers of representations of (diagram) monoids》，arXiv:2508.04054v1，2025 年 8 月 6 日。原题为第 3A 节猜想 3A.2，印刷页与 PDF 页均为 11。第 1 页给出全文的有限幺半群和域的设定。https://arxiv.org/pdf/2508.04054v1#page=1 https://arxiv.org/pdf/2508.04054v1#page=11"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib，以 Representation、TensorPower、PiTensorProduct.map、Submodule、IsCompl 和 Units.coeHom 编码命题。固定 Trureturing 源码的 tensorPowerRep 与冻结对角表示采用同一个逐因子张量映射，HasIndSummand 给出相同的见证，result 证明 claim。随附的历史 Solution.lean 在声明类型中使用旧入口 wishpool_target，冻结入口为 wishpool_target_prop。此处对齐的是上游定理及冻结命题的源码。https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L218 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L863 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L875 https://github.com/the-omega-institute/trureturing/blob/dfe5f8eb46c599d06897117dea32d97e8acb9f34/D5/S3/HomologicalAlgebra/HeTubbenhauerTensorPowerSummand.lean#L882",
+        "domains": "k 是任意特征的代数闭域，含特征零及正特征整除 |G| 的情形。M 为任意有限幺半群，含群及只有一个元素的幺半群。V 可以为零，W 的空间由 L 给出并且有限维。次数 n 是依赖 k、M、V、ρ 的自然数见证。",
+        "evidence": {
+          "audit_sha256": "c1b9d9b1e7eb6c44c3b1c1912db07be5106ac9b8dd0d59619df1aefb451baf9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0af71a0b7afdc97e9bfb3a2ac1e906535a2211e1fc6fc866aa171fe5057ad254"
+        },
+        "nonvacuity": "在任意代数闭域上，取 M = {1,e}，其中 e ≠ 1 且 e² = e，并取 V = k，令 1 作用为恒等、e 作用为零。恒等反映成立，次数一取 L = V、C = 0 即为一个具有非单位元的见证。M = {1} 和 V = 0 则给出次数零的见证。",
+        "preparer": "site-publication-0103fb0fbe05b062e3b45c1eff40dc06b7b81a71",
+        "reviewer": "site-review-1Ey_qh09L86Pue0it1LBUxWQqZkj7n5XkMQv1IJa2ZI",
+        "source_sha256": "73a78240022df5fd8dc9cb39f79a3520935d89c21170db626613f3fd8087bb28",
+        "target_digest": "b8589352440f163a909ae05c542c9bd6572f8c2f957505a6e262d88c5705c0f0"
+      },
+      "source": {
+        "authors": [
+          "David He",
+          "Daniel Tubbenhauer"
+        ],
+        "locator": "Page eleven, Section Three A, Conjecture Three A dot Two.",
+        "path": "README.md",
+        "prior_credit": "David He and Daniel Tubbenhauer posed the conjecture. Trureturing provides a complete Lean proof of the direct summand assertion, including the zero representation. 原猜想由 David He 与 Daniel Tubbenhauer 提出，Trureturing 给出了包含零表示情形的完整 Lean 证明。",
+        "revision": "0103fb0fbe05b062e3b45c1eff40dc06b7b81a71",
+        "sha256": "73a78240022df5fd8dc9cb39f79a3520935d89c21170db626613f3fd8087bb28"
+      },
+      "state": "ready",
+      "target_digest": "b8589352440f163a909ae05c542c9bd6572f8c2f957505a6e262d88c5705c0f0"
     }
   }
 }
